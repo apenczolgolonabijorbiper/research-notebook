@@ -93,7 +93,10 @@ implemented binding; Site MCP and unattended schedules are not implemented.
 
 SAVE.json has `submission_id`, exact `request_ids` and the complete projection
 according to `app/core/contracts.mjs`. Every acknowledged request must appear in
-a retained cycle. Preserve previous studies, source revisions and cycles. Keep
+a retained cycle (`request_id` plus optional `request_ids[]` for a round covering
+several inputs). Agent capture intake persists its stable request before host
+submission when session transport is configured. The save helper checks actual
+host receipts, snapshot history and retained citation bytes. Preserve previous studies, source revisions and cycles. Keep
 live host citation bindings. Call `session save` only after actual host processing
 and cognitive result publication; retain original outputs and review semantics.
 On an uncertain response recover the SAME submission ID. No local receipt alone

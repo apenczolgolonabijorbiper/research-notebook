@@ -1,26 +1,33 @@
 const $=s=>document.querySelector(s);
 let state={generation:1,revision:0,pending:[],head:null},sample=null,selected=null,busy=false;
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const studyDrafts=new Map();
 const notebook=()=>sample??state.head?.projection??{mode:'live',studies:[]};
 const id=()=>crypto.randomUUID();
 function notice(message){$('#notice').textContent=message;$('#notice').hidden=!message;}
 async function api(path,body){const r=await fetch(path,{method:body?'POST':'GET',headers:body?{'content-type':'application/json'}:{},body:body?JSON.stringify(body):undefined,cache:'no-store'});const value=await r.json();if(!r.ok||value.ok===false)throw new Error(value.error?.message??'Request failed');return value;}
 async function refresh(){
-  try{const next=await api('/api/status');if(next.generation!==state.generation){sample=null;selected=null;notice('The notebook generation changed. Old local drafts were cleared.');}state=next;render();}
+  try{const next=await api('/api/status');if(next.generation!==state.generation){sample=null;selected=null;retryRequest=null;studyDrafts.clear();$('#question').value='';$('#evidence').close();notice('The notebook generation changed. Old local drafts were cleared.');}state=next;render();}
   catch(e){notice(e.message);$('#connection-label').textContent='Connection unavailable';$('#connection-detail').textContent='Saved state could not be verified';}
 }
 function render(){
+  const previousId=$('#study-view').dataset.studyId;
+  if(previousId){
+    const form=$('#evidence-form');
+    studyDrafts.set(previousId,{followup:$('#followup')?.value??'',evidence:form?Object.fromEntries(new FormData(form)):{}});
+  }
   const n=notebook();$('#connection-label').textContent=sample?'Synthetic sample':state.agent?.connected?'Agent connected':'Agent not connected';
   $('#connection-detail').textContent=sample?'Illustrative evidence; no live cognition':state.head?`Durably saved · revision ${state.revision}`:'Requests remain queued until an agent runs';
   $('#leave-sample').hidden=!sample;$('#sample').hidden=!!sample;
   $('#studies').innerHTML=n.studies.length?n.studies.map(s=>`<button data-study="${esc(s.id)}" class="${selected===s.id?'active':''}">${esc(s.question)}</button>`).join(''):'<p class="empty">Your studies will appear here.</p>';
   const s=n.studies.find(s=>s.id===selected);
-  $('#compose').hidden=!!s;$('#study-view').hidden=!s;
+  $('#compose').hidden=!!s;$('#study-view').hidden=!s;$('#study-view').dataset.studyId=s?.id??'';
   $('#research-form').querySelector('button').disabled=!!sample||busy;
   if(s){
     const exhausted=s.used.rounds>=s.budget.rounds;
     $('#study-view').innerHTML=`<p class="eyebrow">${sample?'Synthetic sample':'Saved study'}</p><h2 class="study-heading">${esc(s.question)}</h2><p class="summary">${esc(s.summary)}</p><ul class="topics">${s.topics.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><div class="toolbar">${sample?'<span class="hint">Sample exports are available after returning to a saved live notebook.</span>':['md','html','json'].map(f=>`<a href="/api/export?format=${f}">Export ${f.toUpperCase()}</a>`).join('')}</div><h3>What the evidence supports</h3>${s.findings.map(f=>`<article class="finding"><span class="tag ${esc(f.kind)}">${esc(f.kind)}</span><p>${esc(f.text)}</p><p class="uncertainty">${esc(f.uncertainty||'Uncertainty not reported')}</p><div class="citations">${f.citations.map((c,i)=>`<button data-finding="${esc(f.id)}" data-citation="${i}">Inspect ${esc(s.sources.find(source=>source.source_id===c.source_id)?.title??'source')}</button>`).join('')}</div></article>`).join('')}<h3>Questions worth pursuing</h3><ul class="questions">${s.questions.map(q=>`<li>${esc(q)}</li>`).join('')}</ul><section class="followup"><h3>Choose the next step</h3><label for="followup">Question or direction</label><textarea id="followup" maxlength="4000" rows="2" placeholder="What evidence would change this conclusion?"></textarea><div class="actions">${['deepen','challenge','verify'].map(kind=>`<button data-action="${kind}" ${sample||exhausted?'disabled':''}>${kind[0].toUpperCase()+kind.slice(1)}</button>`).join('')}<button data-action="cancel" ${sample?'disabled':''}>Request cancellation</button></div><p class="hint">${s.used.rounds} of ${s.budget.rounds} rounds used · ${s.used.captures} of ${s.budget.captures} captures${exhausted?' · Round budget exhausted':''}</p></section><details><summary>Add inspected evidence</summary><form id="evidence-form"><label>Source URL<input name="url" type="url" required></label><label>Title<input name="title" maxlength="500" required></label><label>Captured text<textarea name="body" maxlength="120000" rows="5" required></textarea></label><button ${sample||exhausted?'disabled':''}>Queue evidence</button></form></details><details><summary>Execution and provenance</summary><pre>${esc(JSON.stringify({cycles:s.cycles,usage:s.usage,budget:s.budget,used:s.used},null,2))}</pre></details>`;
   }
+  if(s){const draft=studyDrafts.get(s.id);if(draft){$('#followup').value=draft.followup;for(const [name,value] of Object.entries(draft.evidence)){$('#evidence-form').elements.namedItem(name).value=value;}}}
   $('#pending-section').hidden=!!sample||!state.pending.length;
   $('#pending').innerHTML=state.pending.map(p=>`<div class="pending-item">${esc(p.payload.kind)} · ${esc(p.payload.question)}<span class="pending-state">${esc(p.state)} · Request ${esc(p.request_id)}</span></div>`).join('');
   const copies=Object.values(state.local_copies??{}).filter(c=>c.cleanup!=='confirmed').length;
