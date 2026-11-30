@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fixture from './fixtures/notebook.json' with {type:'json'};
+import {capture,request,verifyProjection,continueBudget} from '../app/core/contracts.mjs';
+import {report} from '../app/core/reports.mjs';
+const clone=()=>structuredClone(fixture);
+test('exact captures, unknown dates and honest sample pass',async()=>{await verifyProjection(clone());const source=clone().studies[0].sources[0];delete source.sha256;const c=await capture(source);assert.equal(c.sha256,fixture.studies[0].sources[0].sha256);assert.equal(c.published_at,null);});
+test('capture revision and quotation tampering refuse',async()=>{const value=clone();value.studies[0].sources[0].body+='changed';value.studies[0].used.source_bytes+=7;await assert.rejects(verifyProjection(value),{code:'hash_mismatch'});const v=clone();v.studies[0].findings[0].citations[0].quote='invented';await assert.rejects(verifyProjection(v),{code:'invalid_citation'});});
+test('finite cumulative budgets and retained source revisions',async()=>{const old=clone(),next=clone();next.studies[0].budget.rounds=3;assert.throws(()=>continueBudget(old,next),{code:'budget_exceeded'});const missing=clone();missing.studies[0].sources=[];assert.throws(()=>continueBudget(old,missing),{code:'source_revision_lost'});const undercount=clone();undercount.studies[0].used.source_bytes=1;await assert.rejects(verifyProjection(undercount),{code:'budget_exceeded'});});
+test('requests cannot smuggle identity or budgets; linked work gets no new budget',()=>{const base={request_id:'r1',study_id:'s1',generation:1,kind:'research',question:'Question'};assert.equal(request(base).budget.rounds,2);assert.equal(request({...base,kind:'deepen'}).budget,undefined);assert.throws(()=>request({...base,principal:'other'}));assert.throws(()=>request({...base,budget:{rounds:99}}));});
+test('reports escape executable content and distinguish exports from checkpoints',()=>{const n=clone();n.studies[0].summary='<script>alert(1)</script>';const html=report(n,'html');assert(!html.body.includes('<script>'));assert(html.body.includes('&lt;script&gt;'));assert(report(n,'json').body.includes('app-projection'));assert(report(n,'md').body.includes('not a runtime checkpoint'));});
+test('live projections require host citation and task/receipt bindings',async()=>{const n=clone();n.mode='live';await assert.rejects(verifyProjection(n),{code:'invalid_citation'});});

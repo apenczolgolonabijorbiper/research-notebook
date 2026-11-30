@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="A private notebook for evidence, open questions and considered research."><title>Research Notebook</title><link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script></head>
+<body>
+<header><a class="brand" href="/">Golem <span>/ Research Notebook</span></a><button id="admin-toggle" class="quiet">Administration</button></header>
+<main>
+<section class="intro"><div><p class="eyebrow">A place to think with evidence</p><h1>Follow the question.</h1><p class="subtitle">Gather sources, examine what they support, and decide what deserves a closer look.</p></div><div class="connection"><span id="connection-label">Connecting…</span><p id="connection-detail">Reading your saved notebook</p></div></section>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<div class="workspace"><aside><div class="aside-heading"><h2>Studies</h2><button id="new-study" class="quiet">New study</button></div><nav id="studies" aria-label="Studies"></nav><div class="aside-bottom"><p>Research runs when an agent connects. Your requests stay queued until then.</p><button id="sample" class="quiet">Explore a sample</button><button id="leave-sample" class="quiet" hidden>Return to my notebook</button></div></aside>
+<section class="notebook" id="content">
+<div id="compose"><p class="eyebrow">Start a study</p><h2>What would you like to understand?</h2><form id="research-form"><label for="question">Research question</label><textarea id="question" rows="3" placeholder="How can cities reduce summer heat?" maxlength="4000" required></textarea><div class="fields"><label>Language<input id="language" value="en" maxlength="40" required></label><label>As of <span class="optional">optional</span><input id="as-of" type="date"></label></div><p class="hint">Up to 8 captures and 2 research rounds per study. Evidence and unknowns stay visible.</p><button class="primary" type="submit">Queue research</button></form></div>
+<div id="study-view" hidden></div>
+<section id="pending-section" hidden><h3>Pending work</h3><div id="pending"></div></section>
+</section></div>
+<section id="admin" class="admin-panel" hidden><p class="eyebrow">Administration</p><h2>Reset this notebook</h2><p>Reset invalidates agent sessions and removes all controlled studies, queued input and checkpoint history. Disconnected local copies require separate cleanup.</p><p id="cleanup"></p><form id="reset-form"><label for="confirmation">Type RESET NOTEBOOK</label><input id="confirmation" autocomplete="off" required><button class="danger" type="submit">Reset notebook</button></form><button id="retry-purge" class="quiet">Retry pending durable cleanup</button></section>
+</main>
+<dialog id="evidence"><div class="dialog-heading"><h2>Source evidence</h2><button id="close-evidence" class="quiet">Close</button></div><div id="evidence-content"></div></dialog>
+<footer>Research Notebook <span>Built with Chelm + Golem Harness · Model knowledge and source evidence remain distinct</span></footer>
+</body></html>
