@@ -1,7 +1,6 @@
 // Download immutable official archives, verify bytes before extraction, verify exhaustive file manifests.
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import os from 'node:os';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import lock from '../dependencies.lock.json' with {type:'json'};
@@ -23,7 +22,7 @@ for(const [name,folder] of [['host','chelm-host'],['harness','golem-harness']]){
     }
   };
   try{await fs.access(target);await verify(target);console.log(folder+': verified');continue;}catch(e){if(e.code!=='ENOENT')throw e;}
-  const temporary=await fs.mkdtemp(path.join(os.tmpdir(),'notebook-packages-'));
+  const temporary=await fs.mkdtemp(path.join(vendor,'.staging-'));
   try{
     const url=`https://github.com/${pin.repository}/releases/download/${pin.tag}/${pin.archive}`;
     const r=await fetch(url,{signal:AbortSignal.timeout(60000)});if(!r.ok)throw new Error('Package download failed: '+r.status);

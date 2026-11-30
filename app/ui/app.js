@@ -23,7 +23,7 @@ function render(){
   }
   $('#pending-section').hidden=!!sample||!state.pending.length;
   $('#pending').innerHTML=state.pending.map(p=>`<div class="pending-item">${esc(p.payload.kind)} · ${esc(p.payload.question)}<span class="pending-state">${esc(p.state)} · Request ${esc(p.request_id)}</span></div>`).join('');
-  const copies=Object.values(state.local_copies??{}).filter(c=>c.cleanup!=='cleared').length;
+  const copies=Object.values(state.local_copies??{}).filter(c=>c.cleanup!=='confirmed').length;
   $('#cleanup').textContent=`Generation ${state.generation}. Durable purge ${state.cleanup_pending?'pending':'has no pending objects'}. ${copies} registered local ${copies===1?'copy requires':'copies require'} agent cleanup verification.`;
 }
 $('#studies').addEventListener('click',e=>{const b=e.target.closest('[data-study]');if(b){selected=b.dataset.study;render();}});

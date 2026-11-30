@@ -8,7 +8,7 @@ import {promisify} from 'node:util';
 import {startServer} from '../tools/serve.mjs';
 const run=promisify(execFile),cli=path.resolve('vendor/chelm-host/bin/chelm.mjs'),harness=path.resolve('vendor/golem-harness');
 test('official packages: durable save, lost response recovery, fresh restore, intake replay and reset fencing', {timeout:60000},async()=>{
- const root=await fs.mkdtemp(path.join(os.tmpdir(),'rn-sandbox-')),runtime=path.join(root,'sandbox','runtime'),restored=path.join(root,'sandbox','restored');
+ const root=await fs.mkdtemp(path.join(await fs.realpath(os.tmpdir()),'rn-sandbox-')),runtime=path.join(root,'sandbox','runtime'),restored=path.join(root,'sandbox','restored');
  let server;const token=crypto.randomUUID()+crypto.randomUUID();let env={...process.env,CHELM_SESSION_TOKEN:token};
  const host=async(dir,words,input={})=>{
    const inputPath=path.join(root,'input-'+crypto.randomUUID()+'.json');await fs.writeFile(inputPath,JSON.stringify(input));
