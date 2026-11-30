@@ -34,7 +34,8 @@ ResearchNotebook {
         retain original URL/title/publisher, publication time or null, access time,
           exact text, method, failure, truncation, SHA256 and stable revision ID
         preserve earlier revisions; do not count copied sources as independent
-        persist input before local execution; keep app payload <= 256 KiB
+        persist capture input before local execution; keep app payload <= 256 KiB
+        use a stable request_id and generation with tools/agent.mjs intake
         submit via tools/agent.mjs intake with stable producer receipt
       }
       wait for host eligibility; never edit dates/lease state to force readiness
@@ -59,6 +60,8 @@ ResearchNotebook {
     node tools/agent.mjs save SAVE.json
     require authoritative state == durably-saved
     acknowledge only request IDs represented by retained completed cycles
+    a cycle may cover request_ids[] for question plus captured evidence
+    verify task receipts and exact retained source bytes through the local save helper
     on unknown outcome: recover identical submission; never allocate a replacement ID
     retain exact receipt and distinguish local commit from durable publication
   }

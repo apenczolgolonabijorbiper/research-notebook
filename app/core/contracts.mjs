@@ -41,7 +41,7 @@ export function request(input) {
   return result;
 }
 export async function capture(input) {
-  exact(input, ['source_id', 'url', 'title', 'publisher', 'published_at', 'accessed_at', 'body', 'method', 'truncated', 'failure']);
+  exact(input, ['sha256', 'source_id', 'url', 'title', 'publisher', 'published_at', 'accessed_at', 'body', 'method', 'truncated', 'failure']);
   stableId(input.source_id);
   const body = typeof input.body === 'string' ? input.body : '';
   requireValue(new TextEncoder().encode(body).length <= 120000, 'capacity_exceeded', 'Capture exceeds 120 KB');
@@ -50,6 +50,7 @@ export async function capture(input) {
   requireValue(typeof input.truncated === 'boolean', 'invalid_input', 'Truncation must be explicit');
   requireValue(typeof input.accessed_at === 'string' && !Number.isNaN(Date.parse(input.accessed_at)), 'invalid_input', 'Access time required');
   requireValue(input.published_at == null || (typeof input.published_at === 'string' && !Number.isNaN(Date.parse(input.published_at))), 'invalid_input', 'Publication time must be known or null');
+  if(input.sha256!=null) requireValue(input.sha256===await sha256(body),'hash_mismatch','Capture hash differs');
   return {...input, url: webUrl(input.url), title: text(input.title, 'Title', 500), body, published_at: input.published_at ?? null, sha256: await sha256(body)};
 }
 export function projection(value) {
@@ -82,6 +83,7 @@ export function projection(value) {
     requireValue(Array.isArray(study.cycles) && study.cycles.length <= study.budget.rounds && study.used.rounds >= study.cycles.length, 'budget_exceeded', 'Finite cycles required');
     for (const c of study.cycles) {
       requireValue(c && typeof c.request_id === 'string' && typeof c.stop_reason === 'string', 'invalid_projection', 'Cycle request and stop reason required');
+      if(c.request_ids!=null) requireValue(Array.isArray(c.request_ids)&&c.request_ids.length>0&&c.request_ids.length<=100&&c.request_ids.includes(c.request_id)&&new Set(c.request_ids).size===c.request_ids.length&&c.request_ids.every(id=>typeof id==='string'), 'invalid_projection', 'Bounded cycle request IDs required');
       if (value.mode === 'live') requireValue(typeof c.task_id === 'string' && typeof c.receipt_id === 'string', 'invalid_projection', 'Live cycle requires task/receipt binding');
     }
     requireValue(study.usage && ['model', 'tokens', 'cost'].every(k => Object.hasOwn(study.usage,k)), 'invalid_projection', 'Explicit known/unknown usage required');

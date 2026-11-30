@@ -40,9 +40,13 @@ This first implementation is not the complete RN-12 acceptance/release. Keep #1
 and child slices open until their individual criteria have observed evidence.
 In particular:
 
-- Actual agent source intake -> observation analysis -> grounded cognitive result
-  -> projection/checkpoint -> later-session deepening and exact old citation.
-- Actual Cursor and Codex client startup/resume; Windows/macOS CI observations.
+- Broader actual-agent research acceptance across multiple independent sources,
+  conflict/correction scenarios and a separate fresh Work conversation. This
+  session has exercised real source analysis/cognition, hosted save, fresh-runtime
+  restore, exact old citation and a grounded follow-up; see the private acceptance record and public verification summary.
+- Actual Cursor and Codex client startup/resume. Node 24 Linux/Windows/macOS
+  bootstrap, tests and build passed in CI run 46366916075; these are platform
+  checks rather than desktop-client qualification.
 - Semantic entailment/independence review, cancellation propagation and correction
   workflows beyond structural request/projection validation.
 - Larger captures/checkpoints need separately tested streaming; shipped hosted

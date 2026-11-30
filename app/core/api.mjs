@@ -46,13 +46,15 @@ export function createApi({coordinator, authorize, fixture}) {
           const current = await c.status();
           continueBudget(current.head?.projection,candidate);
           const acknowledged = new Set(input.args.publication.request_ids);
-          for (const requestId of acknowledged) requireValue(candidate.studies.some(s => s.cycles.some(cycle => cycle.request_id === requestId)), 'invalid_projection', 'Acknowledged requests require a retained cycle');
+          for (const requestId of acknowledged) requireValue(candidate.studies.some(s => s.cycles.some(cycle => (cycle.request_ids??[cycle.request_id]).includes(requestId))), 'invalid_projection', 'Acknowledged requests require a retained cycle');
           for (const study of candidate.studies) {
             const previous = current.head?.projection?.studies.find(s => s.id === study.id);
             const freshCycles = study.cycles.filter(cycle => !previous?.cycles.some(old => old.request_id === cycle.request_id));
             for (const cycle of freshCycles) {
-              const pending = current.pending.find(p => p.request_id === cycle.request_id);
-              requireValue(pending?.payload.study_id === study.id && acknowledged.has(cycle.request_id),'invalid_projection','New cycles must acknowledge their pending study request');
+              for (const requestId of cycle.request_ids??[cycle.request_id]) {
+                const pending = current.pending.find(p => p.request_id === requestId);
+                requireValue(pending?.payload.study_id === study.id && acknowledged.has(requestId),'invalid_projection','New cycles must acknowledge their pending study requests');
+              }
             }
           }
         }
