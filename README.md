@@ -1,20 +1,10 @@
 # Research Notebook
 
-Sample app for research studies assisted by Golem XIV in Chełm.
+A private evidence-backed research notebook using Chelm + Golem Harness.
 
-**Status: revised implementation plan awaiting owner approval to implement. No runnable application or Site has been delivered yet.**
+**Status: first runnable implementation. Full cross-client/live cognition acceptance remains open under [#1](https://github.com/apenczolgolonabijorbiper/research-notebook/issues/1).**
 
-Research Notebook will collect a bounded set of sources for a user-provided subject, organize evidence-backed findings into topics, expose uncertainty and follow-up questions, and let the user deepen or challenge the study.
-
-## Review
-
-- [Approval tracker #1](https://github.com/apenczolgolonabijorbiper/research-notebook/issues/1)
-- [Planning PR #14](https://github.com/apenczolgolonabijorbiper/research-notebook/pull/14)
-- [Implementation plan](docs/IMPLEMENTATION_PLAN.md)
-- [Runtime checkpoints and agent sessions](docs/RUNTIME_CHECKPOINTS.md)
-- [Sites publication and admin reset](docs/SITES_AND_RESET.md)
-- [Upstream alignment policy](docs/UPSTREAM_ALIGNMENT.md)
-- [Dated upstream baseline](docs/UPSTREAM_BASELINE.json)
+Run `npm ci --ignore-scripts`, `npm run bootstrap`, `npm test` and `npm run build` with Node 24+ and Git. See [Quickstart](docs/QUICKSTART.md), [delivery status](docs/IMPLEMENTATION_STATUS.md), [acceptance](docs/ACCEPTANCE.md) and the [agent workflow](prompts/research.sudo.md).
 
 ## Primary architecture
 
@@ -34,8 +24,8 @@ For temporary Work environments, a validated complete-runtime checkpoint in priv
 
 Grounded research, topics/chapters, linked questions, hypotheses/conflicts, revised findings, source inspection, HTML/Markdown/JSON reports, three-client SudoLang workflows and administrator full reset.
 
-The current published baseline is **Chelm 1.3.0 / Harness 0.13.0**, which includes the provider architecture. Complete-runtime checkpoint/resume and durable session fencing remain **new work**, tracked in [Chelm #45](https://github.com/apenczolgolonabijorbiper/chelm-host/issues/45) and slices #46–#48. Hosted durable-resume claims are blocked until that capability is delivered, published and tested.
+The verified published baseline is **Chelm 1.5.0 / Harness 0.16.0**, including Node-only installed runtime, providers and portable durable sessions. Application acceptance is tracked separately from vendor capability.
 
 GitHub memory backup and an always-on gateway are optional later integrations. Persona1 supplies useful design precedent; its private history/data and older custom adapter are not copied into this sample.
 
-All app issues have dependencies and acceptance criteria. This revision changes planning only; implementation, deployment, schedules and resets have not been authorized by it.
+Follow-up requests stay queued until an authorized agent explicitly connects. The sample is labelled synthetic and never seeds live memory. Admin reset requires explicit confirmation. No schedules are installed.

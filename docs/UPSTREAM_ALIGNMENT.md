@@ -1,3 +1,5 @@
+> Implementation update (30 November 2026): authorized by the owner’s request on issue #1. See [current delivery status](IMPLEMENTATION_STATUS.md), [quickstart](QUICKSTART.md) and [acceptance](ACCEPTANCE.md). Historical proposal details below are retained as requirements; the dated 1.3.0/0.13.0 baseline is superseded by the verified 1.5.0/0.16.0 lock.
+
 # Upstream alignment and compatibility policy
 
 Status: revised proposal. Mandatory for every implementation slice and future release.
@@ -48,7 +50,7 @@ A nonproduction compatibility lane may build exact source commits in isolated sc
 
 ## 5. Exact lock and promotion
 
-Record source URLs/commits reviewed, immutable release commit/tag, archive URL/name/hash, exhaustive manifest hash, required versions/capabilities, Node/Python/Git requirements and test evidence. Development source builds have separate identities.
+Record source URLs/commits reviewed, immutable release commit/tag, archive URL/name/hash, exhaustive manifest hash, required versions/capabilities, Node/Git requirements and test evidence. Development source builds have separate identities.
 
 Resolve the newest pair from Chelm declarations, never independently choose latest host and harness. Verify downloaded bytes and manifest before install. Unknown hashes stay unknown and block install/release.
 

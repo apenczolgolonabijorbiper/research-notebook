@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "mode": "fixture",
+  "studies": [
+    {
+      "id": "sample-heat",
+      "question": "How can cities reduce summer heat?",
+      "summary": "Shade and reflective surfaces address different parts of the heat problem. This synthetic study illustrates evidence inspection, uncertainty and follow-up questions.",
+      "topics": [
+        "Urban shade",
+        "Reflective surfaces",
+        "Local evidence"
+      ],
+      "sources": [
+        {
+          "source_id": "sample-source-1",
+          "url": "https://example.org/synthetic-heat-briefing",
+          "title": "City heat briefing (synthetic)",
+          "publisher": "Fictional city research office",
+          "published_at": null,
+          "accessed_at": "2026-11-30T00:00:00.000Z",
+          "body": "Synthetic city research office briefing. Trees provide shade and cooling through evapotranspiration. Cool roofs reflect more sunlight. Local results depend on climate, street geometry and maintenance.",
+          "sha256": "3867d35bdb944217a4710ebcb8ddff7db0486ab1777cd72f268e52d7f493d1ba",
+          "method": "user-paste",
+          "truncated": false,
+          "failure": null
+        }
+      ],
+      "findings": [
+        {
+          "id": "shade",
+          "kind": "finding",
+          "text": "Trees can reduce heat exposure through shade and evapotranspiration.",
+          "uncertainty": "This fictional briefing gives no measured effect size or geographic coverage.",
+          "citations": [
+            {
+              "source_id": "sample-source-1",
+              "quote": "Trees provide shade and cooling through evapotranspiration."
+            }
+          ]
+        },
+        {
+          "id": "combined",
+          "kind": "hypothesis",
+          "text": "A mix of shade and cool roofs may address more conditions than either measure alone.",
+          "uncertainty": "Comparative field evidence is needed; the supplied source does not test the combination.",
+          "citations": [
+            {
+              "source_id": "sample-source-1",
+              "quote": "Cool roofs reflect more sunlight."
+            }
+          ]
+        }
+      ],
+      "questions": [
+        "Which approach performs best during nighttime heat?",
+        "How do water availability and maintenance change the result?"
+      ],
+      "cycles": [
+        {
+          "request_id": "sample-cycle",
+          "stop_reason": "Synthetic demonstration; no inference"
+        }
+      ],
+      "usage": {
+        "model": null,
+        "tokens": null,
+        "cost": null
+      },
+      "budget": {
+        "captures": 8,
+        "rounds": 2,
+        "source_bytes": 262144
+      },
+      "used": {
+        "captures": 1,
+        "rounds": 1,
+        "source_bytes": 200
+      }
+    }
+  ]
+}

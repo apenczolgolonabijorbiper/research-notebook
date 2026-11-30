@@ -1,6 +1,8 @@
+> Implementation update (30 November 2026): authorized by the owner’s request on issue #1. See [current delivery status](IMPLEMENTATION_STATUS.md), [quickstart](QUICKSTART.md) and [acceptance](ACCEPTANCE.md). Historical proposal details below are retained as requirements; the dated 1.3.0/0.13.0 baseline is superseded by the verified 1.5.0/0.16.0 lock.
+
 # Research Notebook implementation plan
 
-Status: revised proposal; explicit approval to implement remains pending in [#1](https://github.com/apenczolgolonabijorbiper/research-notebook/issues/1).
+Status: implementation authorized; acceptance in progress under #1.
 Revised: 24 November 2026 (Europe/Warsaw).
 This change contains planning documents and issue updates only.
 
@@ -27,7 +29,7 @@ Outside v1: autonomous continuous crawling, unlimited research, custom model hos
 
 **Sites + active agent + local Git + private durable checkpoints.**
 
-A Site cannot spawn the current Python/Git toolchain, but that does not imply a dedicated server. The active Work/Codex/Cursor execution environment runs Chelm + Harness locally. Its private runtime has its own instance Git repository outside the app checkout and outside vendor packages.
+A Site cannot spawn the local Node/Git toolchain, but that does not imply a dedicated server. The active Work/Codex/Cursor execution environment runs Chelm + Harness locally. Its private runtime has its own instance Git repository outside the app checkout and outside vendor packages.
 
 A persistent local machine can retain that runtime directly. A temporary Work workspace needs a verified durable checkpoint and explicit restore; scratch disk is not assumed to survive a session. An always-on remote service/gateway is an optional route, not the default.
 
@@ -36,7 +38,7 @@ A persistent local machine can retain that runtime directly. A temporary Work wo
 | Research Notebook | Subject/outline/budgets, durable user input, UX/projections, reset authorization and concrete storage binding |
 | Chelm-host | Intake, local runtime/tasks/leases/receipts/provider selection, complete-runtime checkpoint/restore and session coordination contract |
 | Harness | Logical memory, evidence/history semantics, retrieval, cognitive procedure and validation |
-| Agent environment | Actual browsing, reasoning, local Node/Python/Git execution and truthful model provenance |
+| Agent environment | Actual browsing, reasoning, local Node/Git execution and truthful model provenance |
 | Sites Worker + D1 | Hosted auth, app records/pending requests, session coordinator, selected checkpoint pointer and published views |
 | Private R2/object storage | Immutable runtime checkpoints, captured files and report artifacts; not a second canonical claim database |
 
@@ -93,7 +95,7 @@ One publishing agent per scratchbook is the default. Study IDs narrow research s
 | docs/ | Architecture, quickstarts, compatibility and retained evidence |
 | vendor/ | Verified upstream install according to release policy |
 
-Use a small shared TypeScript core and React/Vite UI; confirm current supported Sites starter/build wiring in RN-01. Do not bundle Node/Python/Git-specific runtime code into the Worker or copy private validators.
+Use a small shared TypeScript core and React/Vite UI; confirm current supported Sites starter/build wiring in RN-01. Do not bundle Node/Git-specific runtime code into the Worker or copy private validators.
 
 ## 5. Source and study contracts
 
@@ -214,4 +216,4 @@ Test local package setup on Windows/Linux/macOS and actual client routes. A real
 
 ## 11. Approval
 
-Architecture preferences in this revision reflect the owner's direction. **Implementation approval remains pending.** Approve/amend this plan explicitly in #1 or PR #14 before coding, deployment, schedules or destructive operations. Merging planning documentation alone is not approval to implement.
+Architecture preferences in this revision reflect the owner's direction. **Implementation authorized on 30 November 2026.** Destructive resets still require the explicit owner flow; no schedule is installed. Merging planning documentation alone is not approval to implement.

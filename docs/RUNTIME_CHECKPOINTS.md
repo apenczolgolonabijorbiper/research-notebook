@@ -1,3 +1,5 @@
+> Implementation update (30 November 2026): authorized by the owner’s request on issue #1. See [current delivery status](IMPLEMENTATION_STATUS.md), [quickstart](QUICKSTART.md) and [acceptance](ACCEPTANCE.md). Historical proposal details below are retained as requirements; the dated 1.3.0/0.13.0 baseline is superseded by the verified 1.5.0/0.16.0 lock.
+
 # Local execution, durable checkpoints and agent handoff
 
 Status: proposed; depends on new Chelm capabilities, not delivered by this plan.

@@ -1,3 +1,5 @@
+> Implementation update (30 November 2026): authorized by the owner’s request on issue #1. See [current delivery status](IMPLEMENTATION_STATUS.md), [quickstart](QUICKSTART.md) and [acceptance](ACCEPTANCE.md). Historical proposal details below are retained as requirements; the dated 1.3.0/0.13.0 baseline is superseded by the verified 1.5.0/0.16.0 lock.
+
 # Sites deployment and scratchbook full reset
 
 Status: revised proposal. No Site, runtime, credential, schedule or deletion is created by this plan.
@@ -6,7 +8,7 @@ Status: revised proposal. No Site, runtime, credential, schedule or deletion is 
 
 The default is **Sites + active agent + local Git + private durable checkpoints**. A dedicated service and a GitHub memory repository are optional, not prerequisites.
 
-Sites runs Worker JavaScript; the current host executable path uses Node/Python/Git. Run those in the active Work/Codex/Cursor environment, keeping the canonical memory in a private local instance Git repository separate from app source. Sites stores durable app records/checkpoints and displays the latest saved study while no agent is connected.
+Sites runs Worker JavaScript; the current host executable path uses Node/Git. Run those in the active Work/Codex/Cursor environment, keeping the canonical memory in a private local instance Git repository separate from app source. Sites stores durable app records/checkpoints and displays the latest saved study while no agent is connected.
 
 | Component | Location |
 | --- | --- |

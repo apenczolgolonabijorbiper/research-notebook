@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-11-30",
+  "node": ">=24",
+  "host": {
+    "repository": "apenczolgolonabijorbiper/chelm-host",
+    "version": "1.5.0",
+    "tag": "v1.5.0",
+    "source_commit": "d72d71e0b73af885e11171bb52f9e9445885878b",
+    "archive": "chelm-host-1.5.0.zip",
+    "sha256": "6b139238685f31c0bd4b495e96a952d961ba1cbf4d7df9a9e3108fa0e2fc381d",
+    "manifest_sha256": "f89870ca3db14e3b4d8ef0827f37c1f02aa0b769e4c44ebafbf89b6b02ee5f28"
+  },
+  "harness": {
+    "repository": "apenczolgolonabijorbiper/golem14-harness",
+    "version": "0.16.0",
+    "tag": "v0.16.0",
+    "source_commit": "934b007de13e64f364bace7bb52f4f599e6b8b20",
+    "reviewed_head": "0c9d855d3e7682fb3ce7d6270f57fb28f3cf3f8c",
+    "archive": "golem-cognitive-harness-0.16.0.zip",
+    "sha256": "842f628306c895513b5c3272c23b3bc718e4d7bc5c842a68f3e0d00922a12c5c",
+    "manifest_sha256": "8100e71b2768ed737e6edeebfa6f268c2da2baf72492ffe1224c02e19a7078c4"
+  },
+  "checkpoint_identity": {
+    "host_version": "1.5.0",
+    "host_code_sha256": "6ff40f5603e0d5a2d4c4aea9277917c77bbb4ba8bff412d59300fec1f6d00702",
+    "harness_version": "0.16.0",
+    "harness_manifest_sha256": "8100e71b2768ed737e6edeebfa6f268c2da2baf72492ffe1224c02e19a7078c4"
+  },
+  "contracts": {
+    "provider": 1,
+    "host_api": 2,
+    "runtime_config": 3,
+    "memory_worker": 3,
+    "cognitive_task": 1,
+    "local_session": 1
+  }
+}
